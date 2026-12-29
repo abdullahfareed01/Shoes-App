@@ -24,7 +24,7 @@ exports.handler = async (event) => {
       },
       body: text,
     };
-  } catch (err) {
+  } catch {
     return {
       statusCode: 502,
       headers: { "Access-Control-Allow-Origin": "*" },

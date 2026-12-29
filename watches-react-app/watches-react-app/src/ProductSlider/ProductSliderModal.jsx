@@ -21,10 +21,6 @@ function ProductSliderModal({ item, onClose }) {
   const [thumbsSwiper, setThumbsSwiper] = useState(null);
   const [selectedSize, setSelectedSize] = useState(null);
 
-  const phone = "923160200925";
-  const message = `Hi, I'm interested in *${item.name}*%0AHere's the product: https://yourshop.com/product/${item.id}`;
-  const link = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-
   const handleAddToCart = (e) => {
     e.stopPropagation();
     if (!selectedSize) {

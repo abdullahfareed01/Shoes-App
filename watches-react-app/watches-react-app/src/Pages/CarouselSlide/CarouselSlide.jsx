@@ -2,7 +2,7 @@ import React, { useState , useEffect } from "react";
 import "./CarouselSlide.css";
 import data from "../ImagesData.json"
 
-function CarouselSlide({}){
+function CarouselSlide(){
     const [slide , setSlide]=useState(0);
 
     useEffect(()=>{
@@ -11,7 +11,7 @@ function CarouselSlide({}){
             setSlide(prevSlide => (prevSlide===data.slides.length-1 ? 0 : prevSlide +1))
         },4400);
         return() => clearInterval(interval);
-    },[data.slides.length])
+    },[])
         
     const nextSlide=()=>{
         if(slide<2){
