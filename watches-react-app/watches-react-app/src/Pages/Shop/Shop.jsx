@@ -5,15 +5,11 @@ import search from "../../assets/search.svg";
 
 import cart1 from "/cart1.svg";
 import data from "../ImagesData.json";
-import { CartState } from "../../context/Context";
 import ProductSliderModal from "../../ProductSlider/ProductSliderModal";
-import { useNavigate } from "react-router-dom";
 import ImageWithLoader from "../../Loader/ImageWithLoader";
 
 
 function Shop() {
-  const navigate=useNavigate();
-  const { state: { cart }, dispatch } = CartState();
   const [selectedItem, setSelectedItem] = useState(null); 
 
   return (

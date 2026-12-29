@@ -1,6 +1,6 @@
 import { CartState } from "../context/Context";
 import { AiFillDelete } from 'react-icons/ai';
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 
 import "../Pages/Shop/Shop.css";
@@ -22,57 +22,7 @@ const SideCart = () => {
 
   // const subtotal = cart.reduce((acc, item) => acc + Number(item.price.replace(/,/g, '')), 0);
   
-  const deliveryCharges = "Free";
   const total = subtotal;
-
-  const productDetails = cart.map((item) => ({
-  name: item.name,
-  price: item.price,
-  size: item.selectedSize,
-  qty: item.qty,
-}));
-
-
-const handleOrderSubmit = async () => {
-  try {
-    console.log(">> Sending order…");
-    const res = await fetch("/.netlify/functions/submitOrder", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        name: "Abdullah",
-        lastName: "Fareed",
-        contact: "0300-1234567",
-        address: "Gulshan, Karachi",
-        city: "Karachi",
-        productDetails, // your array with qty
-      }),
-    });
-
-    console.log("▶️ Raw response status:", res.status, res.statusText);
-    const text = await res.text();
-    console.log("▶️ Raw response body:", text);
-
-    let data;
-    try {
-      data = JSON.parse(text);
-      console.log("▶️ Parsed JSON:", data);
-    } catch (parseErr) {
-      console.warn("⚠️ Response wasn’t JSON:", parseErr);
-      data = { status: "ok", payload: text };
-    }
-
-    // Now check for errors
-    if (data.status !== "ok") {
-      throw new Error(data.message || "Server returned an error");
-    }
-
-    alert("✅ Order submitted successfully!");
-  } catch (err) {
-    console.error("❌ Submission error:", err);
-    alert("⚠️ Order submission failed: " + err.message);
-  }
-};
 
 
 
@@ -85,7 +35,7 @@ const handleOrderSubmit = async () => {
     <AnimatePresence>
 
           {cart.map((item) => (
-            <motion.div 
+            <Motion.div 
               className="cart-item"
               key={item.id}
               layoutId={item.id}
@@ -144,7 +94,7 @@ const handleOrderSubmit = async () => {
 
 
 
-              <motion.span
+              <Motion.span
                 whileHover={{ scale: 1.3 }}
                 whileTap={{ scale: 0.95 }}
                 style={{ cursor: "pointer", display: "inline-block" }}
@@ -158,15 +108,15 @@ const handleOrderSubmit = async () => {
                 <AiFillDelete style={{ fill: "grey" }} />
 
 
-              </motion.span>
+              </Motion.span>
 
 
 
-            </motion.div>
+            </Motion.div>
           ))}
 
       </AnimatePresence>
-          <motion.div
+          <Motion.div
 
             className="checkout-section"
             layout
@@ -189,13 +139,12 @@ const handleOrderSubmit = async () => {
                   {/* <button onClick={() => navigate("/checkout")}>Checkout</button> */
                   <button onClick={() => navigate("/checkout", { state: { cart } })}>Checkout</button>
 }
-                  {/* <button onClick={handleOrderSubmit}>Place Order</button> */}
               {/* <button onClick={() => navigate("/order")}>Checkout</button> */}
 
                 </div>
 
           
-          </motion.div>
+          </Motion.div>
         </>
       ) : (
         <div className="emptyCart">

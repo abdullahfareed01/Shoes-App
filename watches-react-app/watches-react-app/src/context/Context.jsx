@@ -10,9 +10,6 @@ const Context = ({ children }) => {
 
     const polos=data.polos;
     // console.log(polos);
-    const product = polos.map((item)=>({
-        ...item
-    }));
 
     const [state , dispatch] =useReducer(cartReducer,{
         polos:polos,
